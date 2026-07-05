@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { NICHES } from "@/lib/niches";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reelscript.ai";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://scriptgeneratorinstant.vercel.app/";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
