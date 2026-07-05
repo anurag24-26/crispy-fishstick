@@ -1,0 +1,1072 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* ============================================================
+   ReelScript AI — globals.css
+   BAUHAUS EDITION — primary colour blocks, hard edges, geometry
+   ============================================================ */
+
+/* ── 1. Design tokens ──────────────────────────────────────── */
+:root {
+  /* Brand palette — Bauhaus primaries on warm paper */
+  --brand-red:      #cc3d2c;
+  --brand-blue:     #1e56a0;
+  --brand-yellow:   #edb111;
+  --brand-gradient: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red) 50%, var(--brand-red) 50%, var(--brand-red) 100%);
+
+  /* Neutrals — paper & ink, not screen-black */
+  --bg:             #f1ece0;
+  --surface:        #fbf8f0;
+  --surface-2:      #ffffff;
+  --border:         #16140f;
+  --border-light:   #16140f;
+
+  /* Text */
+  --text:           #16140f;
+  --text-muted:     #5a5852;
+  --text-faint:     #8a8578;
+
+  /* Accents */
+  --accent:         var(--brand-blue);
+  --accent-hover:   #163f78;
+  --success:        #256d3b;
+  --error:          #b02318;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Layout */
+  --max-width: 860px;
+  --radius-sm: 0px;
+  --radius:    0px;
+  --radius-lg: 0px;
+
+  /* Typography */
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+  --font-size-sm:   0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.25rem;
+  --font-size-2xl:  1.5rem;
+  --font-size-3xl:  1.875rem;
+  --font-size-4xl:  2.25rem;
+
+  /* Shadows — hard offset blocks, no blur, Bauhaus poster style */
+  --shadow-card: 6px 6px 0 var(--border);
+  --shadow-glow: 8px 8px 0 var(--brand-blue);
+}
+
+/* ── 2. Reset & base ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  /* flat geometric texture instead of soft radial glows */
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(22, 20, 15, 0.035) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(22, 20, 15, 0.035) 39px 40px);
+  min-height: 100vh;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+a:hover {
+  color: var(--brand-red);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ── 3. Layout helpers ─────────────────────────────────────── */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* ── 4. Breadcrumb nav ─────────────────────────────────────── */
+nav[aria-label="Breadcrumb"] {
+  padding-bottom: var(--space-4);
+}
+
+nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+nav[aria-label="Breadcrumb"] li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+nav[aria-label="Breadcrumb"] li + li::before {
+  content: "/";
+  color: var(--brand-red);
+  font-weight: 700;
+}
+
+nav[aria-label="Breadcrumb"] a {
+  color: var(--text-muted);
+}
+
+nav[aria-label="Breadcrumb"] a:hover {
+  color: var(--brand-red);
+}
+
+/* ── 5. Page header ────────────────────────────────────────── */
+main > header {
+  text-align: center;
+  position: relative;
+}
+
+main > header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(var(--font-size-2xl), 4.5vw, var(--font-size-4xl));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: var(--space-4);
+}
+
+main > header p {
+  font-size: var(--font-size-lg);
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── 6. Section headings ───────────────────────────────────── */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+section > h2 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  padding-left: var(--space-5);
+}
+
+/* geometric marker: solid circle, the one recurring Bauhaus motif */
+section > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand-red);
+}
+
+section > p {
+  color: var(--text-muted);
+  font-size: var(--font-size-lg);
+}
+
+/* ── 7. Hero section (home page) ───────────────────────────── */
+main > section:first-of-type {
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+  gap: var(--space-6);
+  background: var(--surface-2);
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+/* signature geometric trio, quietly anchored in the corner */
+main > section:first-of-type::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--brand-yellow);
+  z-index: 0;
+}
+
+main > section:first-of-type::after {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 0;
+  height: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-bottom: 100px solid var(--brand-blue);
+  z-index: 0;
+}
+
+main > section:first-of-type > * {
+  position: relative;
+  z-index: 1;
+}
+
+main > section:first-of-type h1 {
+  font-family: var(--font-display);
+  font-size: clamp(var(--font-size-3xl), 5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+main > section:first-of-type p {
+  font-size: var(--font-size-xl);
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* CTA button group on hero */
+main > section:first-of-type > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+main > section:first-of-type > div a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  border: 3px solid var(--border);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+}
+
+main > section:first-of-type > div a:first-child {
+  background: var(--brand-red);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+main > section:first-of-type > div a:last-child {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+main > section:first-of-type > div a:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--border);
+}
+
+/* ── 8. Stats bar ──────────────────────────────────────────── */
+main > section:nth-of-type(2) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0;
+  justify-content: center;
+  background: var(--brand-blue);
+  border: 3px solid var(--border);
+  padding: 0;
+  box-shadow: var(--shadow-card);
+}
+
+main > section:nth-of-type(2) > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1 1 120px;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  border-right: 3px solid var(--border);
+}
+
+main > section:nth-of-type(2) > div:last-child {
+  border-right: none;
+}
+
+main > section:nth-of-type(2) strong {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  color: #fff;
+}
+
+main > section:nth-of-type(2) span {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── 9. Tool cards (home page articles) ────────────────────── */
+section > div:has(article) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+article {
+  background: var(--surface-2);
+  border: 3px solid var(--border);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+article:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--border);
+}
+
+article h3 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+article h3 a {
+  color: var(--text);
+}
+
+article h3 a:hover {
+  color: var(--brand-red);
+}
+
+article p {
+  color: var(--text-muted);
+  font-size: var(--font-size-base);
+  line-height: 1.65;
+}
+
+article ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+article ul li {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  padding-left: var(--space-5);
+  position: relative;
+}
+
+article ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  background: var(--brand-yellow);
+  border: 1.5px solid var(--border);
+}
+
+article > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--brand-blue);
+  margin-top: auto;
+}
+
+article > a:last-child:hover {
+  color: var(--brand-red);
+}
+
+/* ── 10. Niche grid list ───────────────────────────────────── */
+section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+section > ul li a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+section > ul li a:hover {
+  background: var(--brand-yellow);
+  color: var(--text);
+  transform: translate(-2px, -2px);
+}
+
+/* ── 11. How it works — ol steps ───────────────────────────── */
+section > ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  counter-reset: steps;
+}
+
+section > ol li {
+  counter-increment: steps;
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  color: var(--text-muted);
+  font-size: var(--font-size-base);
+  line-height: 1.65;
+}
+
+section > ol li::before {
+  content: counter(steps);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand-red);
+  border: 2px solid var(--border);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* alternate the marker colour so the sequence reads as a built object, not a repeated sticker */
+section > ol li:nth-child(3n+2)::before {
+  background: var(--brand-blue);
+}
+
+section > ol li:nth-child(3n+3)::before {
+  background: var(--brand-yellow);
+  color: var(--text);
+}
+
+section > ol li strong {
+  color: var(--text);
+}
+
+/* ── 12. Niche keywords list (niche page) ──────────────────── */
+section > ul:not(:has(a)) li {
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* ── 13. FAQ ───────────────────────────────────────────────── */
+section > div:has(h3) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+section > div h3 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+section > div p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Individual FAQ item */
+section div:has(h3) > div {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--brand-red);
+  padding: var(--space-5) var(--space-6);
+  transition: border-left-color 0.15s;
+}
+
+section div:has(h3) > div:hover {
+  border-left-color: var(--brand-blue);
+}
+
+/* ── 14. Also Try link ─────────────────────────────────────── */
+section > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid var(--border);
+  background: var(--brand-yellow);
+  align-self: flex-start;
+  transition: transform 0.15s;
+}
+
+section > a:hover {
+  transform: translate(-2px, -2px);
+  color: var(--text);
+}
+
+/* ── 15. Generator form container ──────────────────────────── */
+/* ScriptGenerator and CaptionGenerator share the same structure */
+/* Outer wrapper */
+section > div:not(:has(article)):not(:has(h3)):not(:has(a)) {
+  background: var(--surface-2);
+  border: 3px solid var(--border);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top-level generator div (direct child of section) */
+div > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── 16. Form labels ───────────────────────────────────────── */
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── 17. Text input ────────────────────────────────────────── */
+input[type="text"] {
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-size: var(--font-size-base);
+  transition: box-shadow 0.15s;
+  outline: none;
+}
+
+input[type="text"]::placeholder {
+  color: var(--text-faint);
+}
+
+input[type="text"]:focus {
+  box-shadow: 3px 3px 0 var(--brand-blue);
+}
+
+input[type="text"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── 18. Select dropdowns ──────────────────────────────────── */
+select {
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2316140f' stroke-width='2' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  padding-right: var(--space-10);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.15s;
+}
+
+select:focus {
+  box-shadow: 3px 3px 0 var(--brand-blue);
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Select group row */
+div:has(> div > label + select) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ── 19. Error message ─────────────────────────────────────── */
+p[role="alert"] {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--error);
+  border: 2px solid var(--border);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* ── 20. Primary generate button ───────────────────────────── */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  border: 3px solid var(--border);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  background: var(--brand-red);
+  color: #fff;
+  width: 100%;
+  box-shadow: 5px 5px 0 var(--border);
+}
+
+button:hover:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+button:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--border);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 5px 5px 0 var(--border);
+}
+
+/* Secondary / outline buttons (Copy, Show Hashtags) */
+article header button,
+article section button {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  width: auto;
+  box-shadow: 3px 3px 0 var(--border);
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+article header button:hover,
+article section button:hover {
+  background: var(--brand-yellow);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+/* ── 21. Results wrapper ───────────────────────────────────── */
+/* The outer div wrapping "Your Reel Scripts" / "Your Instagram Captions" */
+div > div:last-child:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+div > div:last-child > h2 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* ── 22. Script / Caption result cards ─────────────────────── */
+article header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 3px solid var(--border);
+}
+
+article header h3 {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+  flex: 1;
+}
+
+/* Duration badge */
+article header span {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text);
+  background: var(--brand-yellow);
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--border);
+}
+
+/* Button cluster in card header */
+article header > div {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Script sections (Hook / Body / CTA) */
+article > section {
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+article > section:last-of-type {
+  border-bottom: none;
+}
+
+article > section h4 {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-blue);
+  margin-bottom: var(--space-2);
+}
+
+article > section p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: var(--font-size-base);
+}
+
+/* Caption body section */
+article > section p strong {
+  color: var(--text);
+  font-size: var(--font-size-lg);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+article > section p em {
+  color: var(--brand-red);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── 23. Hashtag chips section ─────────────────────────────── */
+article > section:has(span) {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: var(--space-5);
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+article > section:has(span) > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+article > section:has(span) span {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text);
+  background: var(--brand-blue);
+  color: #fff;
+  border: 2px solid var(--border);
+  padding: var(--space-1) var(--space-3);
+  font-weight: 500;
+}
+
+/* ── 24. Pro tips aside ────────────────────────────────────── */
+aside {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-left: 8px solid var(--brand-yellow);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+aside h3 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+aside h3::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 14px solid var(--brand-yellow);
+}
+
+aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-left: 0;
+}
+
+aside ul li {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  line-height: 1.65;
+  padding-left: var(--space-5);
+  position: relative;
+}
+
+aside ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-yellow);
+  border: 1.5px solid var(--border);
+}
+
+/* ── 25. Section — plain content blocks (SEO copy) ─────────── */
+section > p + p {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+/* ── 26. Footer ────────────────────────────────────────────── */
+footer {
+  border-top: 3px solid var(--border);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+footer nav a {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+}
+
+footer nav a:hover {
+  color: var(--brand-red);
+}
+
+footer p {
+  font-size: var(--font-size-sm);
+  color: var(--text-faint);
+}
+
+/* ── 27. Responsive tweaks ─────────────────────────────────── */
+@media (max-width: 640px) {
+  main {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+    gap: var(--space-8);
+  }
+
+  main > section:first-of-type > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  main > section:first-of-type > div a {
+    justify-content: center;
+  }
+
+  main > section:nth-of-type(2) {
+    gap: 0;
+    padding: 0;
+  }
+
+  main > section:nth-of-type(2) > div {
+    flex: 1 1 45%;
+    border-bottom: 3px solid var(--border);
+  }
+
+  section > div:has(article) {
+    grid-template-columns: 1fr;
+  }
+
+  section > ul {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  div:has(> div > label + select) {
+    grid-template-columns: 1fr;
+  }
+
+  article {
+    padding: var(--space-5);
+  }
+
+  button {
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+@media (max-width: 400px) {
+  section > ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── 28. Loading pulse animation ───────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+button:disabled {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* ── 29. Smooth appearance for result cards ────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+article {
+  animation: slideUp 0.3s ease both;
+}
+
+/* ── 30. Reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  article,
+  button:disabled {
+    animation: none;
+  }
+  a, article, button, input, select, section > ul li a, section > a {
+    transition: none;
+  }
+}
